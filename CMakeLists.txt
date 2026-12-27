@@ -22,7 +22,7 @@ endif()
 find_package(Threads REQUIRED)
 enable_testing()
 
-# chapters/<장>/<종류>/<이름>.cpp 하나가 실행 파일 하나, 테스트 하나가 된다.
+# chapters/<장>/<종류>/<이름>.cc 하나가 실행 파일 하나, 테스트 하나가 된다.
 set(kinds examples exercises)
 if(STUDY_SOLUTIONS)
   list(APPEND kinds solutions)
@@ -30,7 +30,7 @@ endif()
 
 foreach(kind IN LISTS kinds)
   file(GLOB sources CONFIGURE_DEPENDS
-       "${CMAKE_SOURCE_DIR}/chapters/*/${kind}/*.cpp")
+       "${CMAKE_SOURCE_DIR}/chapters/*/${kind}/*.cc")
   foreach(src IN LISTS sources)
     get_filename_component(name "${src}" NAME_WE)
     get_filename_component(dir "${src}" DIRECTORY)

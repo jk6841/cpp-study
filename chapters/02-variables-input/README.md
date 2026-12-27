@@ -25,9 +25,9 @@ Floating-point 결과가 필요하면 `static_cast<double>(7) / 2`처럼 바꿔�
 
 ```cpp
 int age{};
-std::cin >> age;                               // 키보드에서 읽는다
-std::cout << std::format("{}살\n", age);        // {} 자리에 값이 들어간다 (C++20)
-std::cout << std::format("{:.2f}\n", 3.14159); // 소수점 아래 2자리: 3.14
+std::cin >> age;                          // 키보드에서 읽는다
+std::cout << std::format("{}살\n", age);  // {} 자리에 값이 들어간다 (C++20)
+std::cout << std::format("{:.2f}\n", 3.14159);  // 소수점 아래 2자리: 3.14
 ```
 
 숫자를 기다리는데 글자를 입력하면 읽기에 실패한다. 처리 방법은 3장에서 다룬다.
@@ -35,7 +35,7 @@ std::cout << std::format("{:.2f}\n", 3.14159); // 소수점 아래 2자리: 3.14
 
 ## 연습
 
-`exercises/score.cpp`: 점수 세 개를 입력받아 합계와 평균을 출력한다.
+`exercises/score.cc`: 점수 세 개를 입력받아 합계와 평균을 출력한다.
 `score.input`을 입력했을 때 `score.expected`와 똑같아야 한다.
 
 ## 점검 질문
