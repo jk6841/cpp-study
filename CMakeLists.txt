@@ -46,9 +46,19 @@ foreach(kind IN LISTS kinds)
       add_test(NAME ${target}
                COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:${target}>
                        -DEXPECTED=${expected}
+                       -DINPUT=${CMAKE_SOURCE_DIR}/chapters/${chapter}/exercises/${name}.input
                        -P "${CMAKE_SOURCE_DIR}/cmake/compare_output.cmake")
     else()
-      add_test(NAME ${target} COMMAND ${target})
+      # 입력이 필요한 예제는 옆의 .input 파일을 넣어 실행한다.
+      set(input "${CMAKE_SOURCE_DIR}/chapters/${chapter}/${kind}/${name}.input")
+      if(EXISTS "${input}")
+        add_test(NAME ${target}
+                 COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:${target}>
+                         -DINPUT=${input}
+                         -P "${CMAKE_SOURCE_DIR}/cmake/compare_output.cmake")
+      else()
+        add_test(NAME ${target} COMMAND ${target})
+      endif()
     endif()
     set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}")
   endforeach()
