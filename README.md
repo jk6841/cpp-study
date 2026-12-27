@@ -68,6 +68,14 @@
 4. `solutions/`와 비교한다.
 5. 점검 질문에 답하고 위 표에 완료 표시를 한다.
 
+## code style
+
+[Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)를 따른다. 학습용 예외는 `AGENTS.md`에 있다. 아래 명령으로 code를 자동 정리한다 (`clang-format` 필요).
+
+```bash
+git ls-files '*.cc' '*.h' | xargs clang-format -i
+```
+
 ## 빌드와 실행
 
 터미널에서 이 폴더로 이동해 아래 명령을 차례로 실행한다. C++20 컴파일러(GCC 13+, Clang 17+, 최신 MSVC)와 CMake 3.20+가 필요하다.
