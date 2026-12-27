@@ -1,0 +1,7 @@
+#ifndef CPP_STUDY_CHAPTERS_05_FUNCTIONS_TESTS_MAX_OF_THREE_H_
+#define CPP_STUDY_CHAPTERS_05_FUNCTIONS_TESTS_MAX_OF_THREE_H_
+
+// 세 수 중 가장 큰 값을 돌려준다.
+int MaxOfThree(int a, int b, int c);
+
+#endif  // CPP_STUDY_CHAPTERS_05_FUNCTIONS_TESTS_MAX_OF_THREE_H_
