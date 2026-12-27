@@ -7,6 +7,7 @@ int main() {
   int third{};
   std::cin >> first >> second >> third;
 
-  // TODO: score.expected처럼 합계와 평균(소수점 아래 2자리)을 출력한다.
-  std::cout << std::format("{} {} {}\n", first, second, third);
+  const int sum{first + second + third};
+  const double average{static_cast<double>(sum) / 3};
+  std::cout << std::format("합계: {}\n평균: {:.2f}\n", sum, average);
 }
