@@ -1,0 +1,9 @@
+#ifndef CPP_STUDY_CHAPTERS_21_COROUTINES_TESTS_FIBONACCI_H_
+#define CPP_STUDY_CHAPTERS_21_COROUTINES_TESTS_FIBONACCI_H_
+
+#include "generator.h"
+
+// 0, 1, 1, 2, 3, 5, ... 를 끝없이 낸다.
+Generator<int> Fibonacci();
+
+#endif  // CPP_STUDY_CHAPTERS_21_COROUTINES_TESTS_FIBONACCI_H_
