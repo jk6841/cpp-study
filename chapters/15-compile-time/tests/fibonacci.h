@@ -1,0 +1,7 @@
+#ifndef CPP_STUDY_CHAPTERS_15_COMPILE_TIME_TESTS_FIBONACCI_H_
+#define CPP_STUDY_CHAPTERS_15_COMPILE_TIME_TESTS_FIBONACCI_H_
+
+// n번째 Fibonacci 수. 0, 1, 1, 2, 3, 5, ... (n은 0부터, 90 이하)
+long long FibonacciForTest(int n);
+
+#endif  // CPP_STUDY_CHAPTERS_15_COMPILE_TIME_TESTS_FIBONACCI_H_
