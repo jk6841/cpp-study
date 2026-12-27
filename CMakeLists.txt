@@ -76,3 +76,28 @@ foreach(kind IN LISTS kinds)
     set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}")
   endforeach()
 endforeach()
+
+# 22장 module 연습은 <kind>/<이름>/<이름>.cc 모양이라 위의 반복에 들어가지 않는다.
+# CMake 3.28의 module 지원은 GCC 13에서 쓸 수 없어 compiler를 직접 부른다.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  set(modules_dir "${CMAKE_SOURCE_DIR}/chapters/22-modules")
+  foreach(kind IN LISTS kinds)
+    file(GLOB module_sources CONFIGURE_DEPENDS "${modules_dir}/${kind}/*/*.cc")
+    foreach(src IN LISTS module_sources)
+      get_filename_component(name "${src}" NAME_WE)
+      set(test_src "${modules_dir}/tests/${name}_test.cc")
+      if(kind STREQUAL "examples" OR NOT EXISTS "${test_src}")
+        continue()
+      endif()
+      set(target "22-modules.${kind}.${name}")
+      add_test(NAME ${target}
+               COMMAND ${CMAKE_COMMAND} -DCOMPILER=${CMAKE_CXX_COMPILER}
+                       -DMODULE=${src} -DTEST=${test_src}
+                       -DINCLUDE_DIR=${CMAKE_SOURCE_DIR}/include
+                       -DWORK_DIR=${CMAKE_BINARY_DIR}/modules/${target}
+                       -P "${CMAKE_SOURCE_DIR}/cmake/module_test.cmake")
+      set_tests_properties(${target} PROPERTIES LABELS "${kind};22-modules"
+                                                TIMEOUT 120)
+    endforeach()
+  endforeach()
+endif()

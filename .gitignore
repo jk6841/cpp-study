@@ -10,3 +10,7 @@ cmake-build-*/
 
 # macOS
 .DS_Store
+
+# 18장 예제의 출력, 22장 module build 결과
+dice.txt
+gcm.cache/
