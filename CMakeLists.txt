@@ -40,7 +40,16 @@ foreach(kind IN LISTS kinds)
     add_executable(${target} "${src}")
     target_include_directories(${target} PRIVATE "${CMAKE_SOURCE_DIR}/include")
     target_link_libraries(${target} PRIVATE Threads::Threads)
-    add_test(NAME ${target} COMMAND ${target})
+    # 같은 이름의 .expected 파일이 있으면 출력 결과까지 비교한다.
+    set(expected "${CMAKE_SOURCE_DIR}/chapters/${chapter}/exercises/${name}.expected")
+    if(NOT kind STREQUAL "examples" AND EXISTS "${expected}")
+      add_test(NAME ${target}
+               COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:${target}>
+                       -DEXPECTED=${expected}
+                       -P "${CMAKE_SOURCE_DIR}/cmake/compare_output.cmake")
+    else()
+      add_test(NAME ${target} COMMAND ${target})
+    endif()
     set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}")
   endforeach()
 endforeach()
