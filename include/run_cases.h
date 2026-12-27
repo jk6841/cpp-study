@@ -4,13 +4,27 @@
 #include <cstddef>
 #include <format>
 #include <iostream>
+#include <string>
 #include <string_view>
+#include <vector>
 
 template <typename Input, typename Output>
 struct Case {
   Input input;
   Output expected;
 };
+
+// std::format은 C++20에서 vector를 출력하지 못해 string으로 바꾼다.
+inline std::string ToString(const std::vector<int>& values) {
+  std::string text{"{"};
+  for (const int value : values) {
+    if (text.size() > 1) {
+      text += ", ";
+    }
+    text += std::to_string(value);
+  }
+  return text + "}";
+}
 
 // 값이 다르면 호출한 모양과 함께 출력하고 false를 돌려준다.
 template <typename Output>

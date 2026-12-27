@@ -1,0 +1,7 @@
+#ifndef CPP_STUDY_CHAPTERS_07_REFERENCES_TESTS_SWAP_H_
+#define CPP_STUDY_CHAPTERS_07_REFERENCES_TESTS_SWAP_H_
+
+// a와 b의 값을 서로 바꾼다.
+void Swap(int& a, int& b);
+
+#endif  // CPP_STUDY_CHAPTERS_07_REFERENCES_TESTS_SWAP_H_
