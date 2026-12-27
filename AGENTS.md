@@ -17,3 +17,20 @@ README, slide, 코드 comment, 대화 답변에 모두 적용한다.
 
 - `실행`, `입력`, `출력`, `값`처럼 일상적으로 쓰는 말은 한국어로 둔다.
 - 프로그램이 출력하는 string은 바꾸지 않는다. `.expected` 파일과 비교해서 채점한다.
+
+## C++ coding style
+
+C++ code는 [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)를 따른다.
+`.cpp`, `.hpp` 파일뿐 아니라 README와 slide 안의 code에도 적용한다.
+아래는 자주 쓰는 규칙만 뽑은 것이다. 여기에 없는 내용은 가이드 원문을 따른다.
+
+- C++20을 쓰고, C++23 기능과 non-standard extension은 쓰지 않는다.
+- indent는 space 2칸, 한 줄은 80자 이내.
+- type과 function 이름은 `PascalCase`, variable 이름은 `snake_case`.
+- class data member는 `snake_case_`처럼 뒤에 `_`를 붙인다.
+- 프로그램 내내 값이 고정된 `constexpr`/`const`와 enumerator는 `kPascalCase`.
+  함수 안의 지역 `const` variable은 `snake_case`도 된다.
+- namespace 이름은 `snake_case`.
+- C++ 파일 확장자는 `.cc`, header는 `.h`.
+- header guard는 `#pragma once` 대신 `#define` guard를 쓴다.
+- exception, C++20 modules, range views(`std::views`, `|`)는 쓰지 않는다.
