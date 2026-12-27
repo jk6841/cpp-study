@@ -1,0 +1,12 @@
+build/
+.cache/
+compile_commands.json
+
+# IDE
+.vscode/
+.idea/
+.vs/
+cmake-build-*/
+
+# macOS
+.DS_Store
