@@ -42,9 +42,12 @@ foreach(kind IN LISTS kinds)
     set(test_src "${tests_dir}/${name}_test.cc")
     if(NOT kind STREQUAL "examples" AND EXISTS "${test_src}")
       add_executable(${target} "${src}" "${test_src}")
-      target_include_directories(${target} PRIVATE "${tests_dir}")
+      target_include_directories(${target} PRIVATE "${tests_dir}"
+                                 "${CMAKE_SOURCE_DIR}/include")
       add_test(NAME ${target} COMMAND ${target})
-      set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}")
+      # 반복이 끝나지 않으면 실패로 처리한다.
+      set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}"
+                                                TIMEOUT 10)
       continue()
     endif()
     add_executable(${target} "${src}")
