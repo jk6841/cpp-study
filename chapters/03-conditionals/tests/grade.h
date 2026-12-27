@@ -1,0 +1,7 @@
+#ifndef CPP_STUDY_CHAPTERS_03_CONDITIONALS_TESTS_GRADE_H_
+#define CPP_STUDY_CHAPTERS_03_CONDITIONALS_TESTS_GRADE_H_
+
+// score(0–100)의 grade를 돌려준다. 범위 밖이면 '?'를 돌려준다.
+char Grade(int score);
+
+#endif  // CPP_STUDY_CHAPTERS_03_CONDITIONALS_TESTS_GRADE_H_
