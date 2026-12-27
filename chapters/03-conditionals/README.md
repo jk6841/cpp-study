@@ -63,18 +63,34 @@ if (!(std::cin >> score)) {
 
 ## 연습
 
-`exercises/grade.cc`: 점수를 입력받아 grade를 출력한다.
+`exercises/grade.cc`의 `Grade` function을 완성한다. 점수를 받아 grade를
+돌려준다. 입력과 출력은 test가 맡으므로 `std::cin`, `std::cout`은 쓰지 않는다.
 
-| 점수 | 출력 |
+```cpp
+char Grade(int score) {
+  // score를 보고 return으로 결과를 돌려준다.
+}
+```
+
+function은 5장에서 자세히 배운다. 지금은 두 가지만 알면 된다.
+
+- `score`에는 test가 넣어 주는 점수가 들어 있다.
+- `return 'A';`를 실행하면 결과가 `'A'`가 되고 function이 끝난다.
+
+| score | 돌려주는 값 |
 |---|---|
-| 90–100 | `grade: A` |
-| 80–89 | `grade: B` |
-| 70–79 | `grade: C` |
-| 60–69 | `grade: D` |
-| 0–59 | `grade: F` |
-| 그 밖의 숫자, 숫자가 아닌 입력 | `잘못된 입력` |
+| 90–100 | `'A'` |
+| 80–89 | `'B'` |
+| 70–79 | `'C'` |
+| 60–69 | `'D'` |
+| 0–59 | `'F'` |
+| 0보다 작거나 100보다 큰 값 | `'?'` |
 
-test case는 `grade.<case>.input`과 `grade.<case>.expected` 한 쌍씩이다.
+test case는 `tests/grade_test.cc`에 있다. 채점하면 틀린 case가 모두 출력된다.
+
+```bash
+ctest --test-dir build -R 03-conditionals.exercises --output-on-failure
+```
 
 ## 점검 질문
 

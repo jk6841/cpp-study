@@ -1,21 +1,18 @@
-#include <iostream>
+#include "grade.h"
 
-int main() {
-  int score{};
-  if (!(std::cin >> score) || score < 0 || score > 100) {
-    std::cout << "잘못된 입력\n";
-    return 0;
+char Grade(int score) {
+  if (score < 0 || score > 100) {
+    return '?';
   }
 
   if (score >= 90) {
-    std::cout << "grade: A\n";
+    return 'A';
   } else if (score >= 80) {
-    std::cout << "grade: B\n";
+    return 'B';
   } else if (score >= 70) {
-    std::cout << "grade: C\n";
+    return 'C';
   } else if (score >= 60) {
-    std::cout << "grade: D\n";
-  } else {
-    std::cout << "grade: F\n";
+    return 'D';
   }
+  return 'F';
 }
