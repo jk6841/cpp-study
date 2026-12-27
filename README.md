@@ -8,8 +8,8 @@
 
 | 장 | 주제 | 배우는 것 | 완료 |
 |---|---|---|---|
-| 01 | 첫 프로그램 | 컴파일과 실행, 화면 출력, 주석, 오류 메시지 읽기 | [ ] |
-| 02 | 변수와 입력 | 정수, 실수, 문자, 참/거짓, 연산, 키보드 입력, `std::format` | [ ] |
+| 01 | 첫 프로그램 | compile과 실행, 화면 출력, comment, error message 읽기 | [ ] |
+| 02 | Variable과 입력 | integer, floating-point, character, boolean, operator, keyboard 입력, `std::format` | [ ] |
 | 03 | 조건문 | 비교, 논리 연산, `if`, `switch` | [ ] |
 | 04 | 반복문 | `while`, `for`, `break`, `continue` | [ ] |
 | 05 | 함수 | 매개변수, 반환값, 변수의 범위 | [ ] |

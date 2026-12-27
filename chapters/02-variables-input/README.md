@@ -1,27 +1,27 @@
-# 02. 변수와 입력
+# 02. Variable과 입력
 
-## 변수
+## Variable
 
-변수는 값을 담는 이름 붙은 상자다. 담을 값의 종류(타입)를 먼저 정한다.
+Variable은 값을 담는 이름 붙은 상자다. 담을 값의 종류(type)를 먼저 정한다.
 
-| 타입 | 담는 값 | 예 |
+| Type | 담는 값 | 예 |
 |---|---|---|
-| `int` | 정수 | `int age{20};` |
-| `double` | 실수(소수점이 있는 수) | `double height{172.5};` |
-| `char` | 글자 하나(영문, 숫자, 기호) | `char grade{'A'};` |
-| `bool` | 참 또는 거짓 | `bool passed{true};` |
+| `int` | integer | `int age{20};` |
+| `double` | floating-point(소수점이 있는 수) | `double height{172.5};` |
+| `char` | character 하나(영문, 숫자, 기호) | `char grade{'A'};` |
+| `bool` | `true` 또는 `false` | `bool passed{true};` |
 
-- 변수는 만들 때 `{}`로 값을 넣는다. 값 없이 `int x;`라고 쓰면 무엇이 들어 있을지 알 수 없다.
-- `{}`는 값이 잘리는 것을 막는다. `int n{3.5};`는 컴파일 오류다.
+- Variable은 만들 때 `{}`로 값을 넣는다. 값 없이 `int x;`라고 쓰면 무엇이 들어 있을지 알 수 없다.
+- `{}`는 값이 잘리는 것을 막는다. `int n{3.5};`는 compile error다.
 - 바꾸지 않을 값에는 `const`를 붙인다.
-- 한글 한 글자는 `char` 하나에 담기지 않는다. 문자열은 6장에서 다룬다.
+- 한글 한 글자는 `char` 하나에 담기지 않는다. String은 6장에서 다룬다.
 
-## 연산
+## Operator
 
-`+ - * /`와 나머지 `%`를 쓴다. **정수끼리 나누면 소수점 아래를 버린다.** `7 / 2`는 `3`이다.
-실수 결과가 필요하면 `static_cast<double>(7) / 2`처럼 바꿔서 계산한다.
+`+ - * /`와 나머지 `%`를 쓴다. **Integer끼리 나누면 소수점 아래를 버린다.** `7 / 2`는 `3`이다.
+Floating-point 결과가 필요하면 `static_cast<double>(7) / 2`처럼 바꿔서 계산한다.
 
-## 입력과 형식 출력
+## 입력과 formatted output
 
 ```cpp
 int age{};
@@ -42,4 +42,4 @@ std::cout << std::format("{:.2f}\n", 3.14159); // 소수점 아래 2자리: 3.14
 
 1. `int x;`와 `int x{};`는 어떻게 다른가?
 2. `7 / 2`와 `7.0 / 2`의 결과는 왜 다른가?
-3. `const`를 붙인 변수에 새 값을 넣으면 어떻게 되는가?
+3. `const`를 붙인 variable에 새 값을 넣으면 어떻게 되는가?
