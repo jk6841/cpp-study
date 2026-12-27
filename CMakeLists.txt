@@ -40,14 +40,24 @@ foreach(kind IN LISTS kinds)
     add_executable(${target} "${src}")
     target_include_directories(${target} PRIVATE "${CMAKE_SOURCE_DIR}/include")
     target_link_libraries(${target} PRIVATE Threads::Threads)
-    # 같은 이름의 .expected 파일이 있으면 출력 결과까지 비교한다.
-    set(expected "${CMAKE_SOURCE_DIR}/chapters/${chapter}/exercises/${name}.expected")
-    if(NOT kind STREQUAL "examples" AND EXISTS "${expected}")
-      add_test(NAME ${target}
-               COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:${target}>
-                       -DEXPECTED=${expected}
-                       -DINPUT=${CMAKE_SOURCE_DIR}/chapters/${chapter}/exercises/${name}.input
-                       -P "${CMAKE_SOURCE_DIR}/cmake/compare_output.cmake")
+    # <이름>.expected 또는 <이름>.<case>.expected가 있으면 출력까지 비교한다.
+    # 입력은 같은 이름의 .input 파일에서 읽는다.
+    set(base "${CMAKE_SOURCE_DIR}/chapters/${chapter}/exercises/${name}")
+    file(GLOB cases CONFIGURE_DEPENDS "${base}.expected" "${base}.*.expected")
+    if(NOT kind STREQUAL "examples" AND cases)
+      foreach(expected IN LISTS cases)
+        get_filename_component(case "${expected}" NAME)
+        string(REGEX REPLACE "\\.expected$" "" case "${case}")
+        string(REGEX REPLACE "\\.expected$" ".input" input "${expected}")
+        set(test_name "${chapter}.${kind}.${case}")
+        add_test(NAME ${test_name}
+                 COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:${target}>
+                         -DEXPECTED=${expected}
+                         -DINPUT=${input}
+                         -P "${CMAKE_SOURCE_DIR}/cmake/compare_output.cmake")
+        set_tests_properties(${test_name}
+                             PROPERTIES LABELS "${kind};${chapter}")
+      endforeach()
     else()
       # 입력이 필요한 예제는 옆의 .input 파일을 넣어 실행한다.
       set(input "${CMAKE_SOURCE_DIR}/chapters/${chapter}/${kind}/${name}.input")
@@ -59,7 +69,7 @@ foreach(kind IN LISTS kinds)
       else()
         add_test(NAME ${target} COMMAND ${target})
       endif()
+      set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}")
     endif()
-    set_tests_properties(${target} PROPERTIES LABELS "${kind};${chapter}")
   endforeach()
 endforeach()
