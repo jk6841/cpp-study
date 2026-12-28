@@ -57,6 +57,7 @@
 |---|---|---|---|
 | 23 | 여러 파일로 나누기 | header와 source, `#include`, CMake | [ ] |
 | 24 | Debugging | 값 출력, GDB, sanitizer | [ ] |
+| 25 | Testing | test 작성, GoogleTest | [ ] |
 
 ### 작은 프로젝트
 
