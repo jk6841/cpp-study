@@ -74,6 +74,7 @@
 |---|---|---|---|
 | 30 | Value category | lvalue, rvalue, `std::move`, `std::forward` | [ ] |
 | 31 | 성능과 cache | 일의 양, cache, `reserve`, 시간 재기 | [ ] |
+| 32 | 자료구조 직접 만들기 | 동적 array, linked list, ring queue, hash set | [ ] |
 
 ### 작은 프로젝트
 
