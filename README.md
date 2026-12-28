@@ -56,6 +56,7 @@
 | 장 | 주제 | 배우는 것 | 완료 |
 |---|---|---|---|
 | 23 | 여러 파일로 나누기 | header와 source, `#include`, CMake | [ ] |
+| 24 | Debugging | 값 출력, GDB, sanitizer | [ ] |
 
 ### 작은 프로젝트
 
