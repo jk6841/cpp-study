@@ -32,6 +32,40 @@ consteval int Cube(int n) { return n * n * n; }
 반드시 compile할 때 계산한다. `Cube(n)`처럼 실행할 때만 아는 값을 넘기면 compile
 error다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 고정된 값은 constexpr
+
+compile할 때 알 수 있는 값은 `constexpr`로 두면 `static_assert`와 array 크기에 쓸 수 있다.
+
+```cpp
+// anti-pattern
+int seconds{60 * 60 * 24};
+```
+
+```cpp
+// 좋은 코드
+constexpr int kSeconds{60 * 60 * 24};
+```
+
+### macro 대신 constexpr
+
+`SQUARE(1 + 2)`는 `1 + 2 * 1 + 2`가 되어 5가 나온다. `constexpr` function은 type을 확인하고 값을 계산한다.
+
+```cpp
+// anti-pattern
+#define SQUARE(x) x * x
+```
+
+```cpp
+// 좋은 코드
+constexpr int Square(int x) {
+  return x * x;
+}
+```
+
 ## 연습
 
 `exercises/`의 `constexpr` function을 완성한다. 아래의 `...ForTest` function은

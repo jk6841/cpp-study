@@ -52,6 +52,41 @@ void Save(std::ostream& out, const std::vector<Entry>& entries);
 - `2026-02-30` 같은 날짜는 `date.ok()`가 `false`다.
 - `std::stoi`는 실패하면 exception을 던진다. 이 과정에서는 `>>`의 성공 여부를 확인한다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 돈은 integer로
+
+floating-point는 `0.1 + 0.2`가 정확히 `0.3`이 아니다.
+
+```cpp
+// anti-pattern
+double total{0.0};
+```
+
+```cpp
+// 좋은 코드
+std::int64_t total{0};
+```
+
+### 읽기에 성공했는지 확인한다
+
+잘못된 줄을 읽으면 엉뚱한 값이 저장된다.
+
+```cpp
+// anti-pattern
+in >> amount;
+entries.push_back(amount);
+```
+
+```cpp
+// 좋은 코드
+if (in >> amount) {
+  entries.push_back(amount);
+}
+```
+
 ## 확인하기
 
 - [ ] 끝냈다가 다시 실행하면 항목이 그대로 있다.

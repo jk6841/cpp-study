@@ -30,6 +30,48 @@ view는 원본을 복사하거나 바꾸지 않는다. **꺼낼 때** 하나씩 
 | `reverse` | 뒤에서부터 |
 | `iota` | 연속한 수 만들기 |
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 임시 값의 view를 남기지 않는다
+
+view는 원본을 보기만 한다. 원본을 variable에 담아 view보다 오래 살게 한다.
+
+```cpp
+// anti-pattern
+std::string_view head{
+    std::string{"temporary"}};
+```
+
+```cpp
+// 좋은 코드
+const std::string text{"temporary"};
+std::string_view head{text};
+```
+
+### pipeline은 단계마다 한 줄
+
+중간 `vector`를 만들면 복사와 이름이 늘어난다. view를 이으면 한 번에 흐른다.
+
+```cpp
+// anti-pattern
+std::vector<int> even;
+for (int n : v) {
+  if (n % 2 == 0) even.push_back(n);
+}
+for (int n : even) std::cout << n * n;
+```
+
+```cpp
+// 좋은 코드
+auto result{
+    v | std::views::filter([](int n) {
+      return n % 2 == 0; }) |
+    std::views::transform([](int n) {
+      return n * n; })};
+```
+
 ## 연습
 
 `exercises/`만 고친다. 결과는 `vector`에 `push_back`으로 담는다.

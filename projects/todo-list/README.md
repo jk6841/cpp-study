@@ -61,6 +61,48 @@ std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
 숫자가 아닌 입력은 [숫자 맞히기 게임](../guessing-game/README.md)의 방법으로 처리한다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 입출력과 data를 나눈다
+
+`class` 안에서 `std::cin`을 읽으면 값을 넣어 확인하기 어렵다.
+
+```cpp
+// anti-pattern
+void TodoList::Add() {
+  std::string title;
+  std::getline(std::cin, title);
+  tasks_.push_back({title});
+}
+```
+
+```cpp
+// 좋은 코드
+void TodoList::Add(const std::string& title) {
+  tasks_.push_back({title});
+}
+```
+
+### 번호를 확인한 뒤 쓴다
+
+사용자가 준 번호는 범위 밖일 수 있다.
+
+```cpp
+// anti-pattern
+tasks_[number - 1].done = true;
+```
+
+```cpp
+// 좋은 코드
+const int size{static_cast<int>(tasks_.size())};
+if (number < 1 || number > size) {
+  return false;
+}
+tasks_[number - 1].done = true;
+```
+
 ## 확인하기
 
 - [ ] `우유 사기`처럼 띄어쓰기가 있는 제목이 그대로 저장된다.

@@ -49,6 +49,48 @@ parameter는 argument의 **복사본**이다. function 안에서 바꿔도 호�
 예제와 답안의 `namespace { }`는 그 안의 function을 이 파일에서만 쓰겠다는
 뜻이다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 계산과 출력을 나눈다
+
+안에서 출력하는 function은 결과를 다른 계산에 쓸 수 없고 test하기도 어렵다.
+
+```cpp
+// anti-pattern
+void Add(int a, int b) {
+  std::cout << a + b;
+}
+```
+
+```cpp
+// 좋은 코드
+int Add(int a, int b) {
+  return a + b;
+}
+```
+
+### 반복되는 code는 function으로
+
+복사해 붙인 code는 고칠 때 한 곳을 빠뜨리기 쉽다.
+
+```cpp
+// anti-pattern
+void Menu() {
+  std::cout << "-----\n" << "1) 추가\n";
+  std::cout << "-----\n" << "2) 삭제\n";
+}
+```
+
+```cpp
+// 좋은 코드
+void Item(int n, const char* name) {
+  std::cout << "-----\n";
+  std::cout << n << ") " << name << '\n';
+}
+```
+
 ## 연습
 
 입력과 출력은 test가 맡는다.

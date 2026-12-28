@@ -50,6 +50,45 @@ cmake --build build-release --target 31-performance.examples.traversal
 시간은 `std::chrono::steady_clock`으로 잰다. 결과는 computer마다 다르므로 여러 번
 실행해 비교한다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 개수를 알면 reserve
+
+`push_back`만 하면 꽉 찰 때마다 모든 원소를 새 memory로 옮긴다.
+
+```cpp
+// anti-pattern
+std::vector<int> v;
+for (int i{0}; i < n; ++i) {
+  v.push_back(i);
+}
+```
+
+```cpp
+// 좋은 코드
+std::vector<int> v;
+v.reserve(static_cast<std::size_t>(n));
+for (int i{0}; i < n; ++i) {
+  v.push_back(i);
+}
+```
+
+### 재지 않고 고치지 않는다
+
+읽기 어려운 code로 바꾸기 전에 Release build에서 재고, 바꾼 뒤 다시 잰다.
+
+```cpp
+// anti-pattern
+const int y{x >> 1};  // 빠를 것 같아서
+```
+
+```cpp
+// 좋은 코드
+const int y{x / 2};  // 뜻대로 쓴다
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

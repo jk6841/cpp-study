@@ -42,6 +42,45 @@ if (std::shared_ptr<int> locked{watcher.lock()}; locked != nullptr) {
 | 소유자가 여럿 | `shared_ptr` |
 | 빌려 보기만 한다 | reference, 일반 pointer |
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### new 대신 make_unique
+
+일반 pointer는 누가 `delete`해야 하는지 알 수 없다. `std::unique_ptr`는 소유자가 분명하다.
+
+```cpp
+// anti-pattern
+int* score{new int{90}};
+// ...
+delete score;
+```
+
+```cpp
+// 좋은 코드
+auto score{std::make_unique<int>(90)};
+// delete가 필요 없다
+```
+
+### 보기만 하면 reference
+
+`shared_ptr`를 값으로 받으면 읽기만 하는데도 소유자가 늘어난다. 값이 필요하면 `const&`로 받는다.
+
+```cpp
+// anti-pattern
+int Read(std::shared_ptr<int> value) {
+  return *value;
+}
+```
+
+```cpp
+// 좋은 코드
+int Read(const int& value) {
+  return value;
+}
+```
+
 ## 연습
 
 선언은 `tests/`의 header에 있다. `exercises/`만 고친다.

@@ -33,6 +33,41 @@ std::cout << std::format("{:.2f}\n", 3.14159);  // 소수점 아래 2자리: 3.1
 숫자를 기다리는데 글자를 입력하면 읽기에 실패한다. 처리 방법은 3장에서 다룬다.
 `std::format`은 `#include <format>`이 필요하고, GCC 13 이상이어야 한다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 만들 때 값을 넣는다
+
+값을 넣지 않은 variable을 읽으면 결과를 예상할 수 없다. 만들면서 `{}`로 값을 정한다.
+
+```cpp
+// anti-pattern
+int total;
+std::cout << total;
+```
+
+```cpp
+// 좋은 코드
+int total{0};
+std::cout << total;
+```
+
+### 숫자에 이름을 붙인다
+
+`1.1`만 보고는 무엇인지 알 수 없다. 바꾸지 않는 값은 `const` variable로 이름을 붙인다.
+
+```cpp
+// anti-pattern
+std::cout << price * 1.1;
+```
+
+```cpp
+// 좋은 코드
+const double tax_rate{0.1};
+std::cout << price * (1 + tax_rate);
+```
+
 ## 연습
 
 `exercises/score.cc`: 점수 세 개를 입력받아 합계와 평균을 출력한다.

@@ -60,6 +60,44 @@ macOS의 기본 debugger는 LLDB라서 명령이 조금 다르다. Visual Studio
 report의 `ERROR:` 줄에서 종류를 보고, 그 아래에서 내 파일 이름이 처음 나오는 줄을
 찾는다. (MSVC에서는 이 설정이 켜지지 않는다.)
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 확인용 출력은 cerr
+
+`std::cout`에 섞어 쓰면 program의 결과가 달라진다.
+
+```cpp
+// anti-pattern
+std::cout << "여기 " << i << '\n';
+```
+
+```cpp
+// 좋은 코드
+std::cerr << "i=" << i << '\n';
+```
+
+### 조용히 넘기지 않는다
+
+문제를 임시로 피하면 더 먼 곳에서 틀린 결과가 나온다. 계약에 어긋나면 `assert`로 멈춘다.
+
+```cpp
+// anti-pattern
+int Average(int sum, int n) {
+  if (n == 0) n = 1;  // 숨긴다
+  return sum / n;
+}
+```
+
+```cpp
+// 좋은 코드
+int Average(int sum, int n) {
+  assert(n > 0);
+  return sum / n;
+}
+```
+
 ## 연습
 
 `exercises/`의 code에는 bug가 하나씩 있다. 고쳐서 test를 통과시킨다.

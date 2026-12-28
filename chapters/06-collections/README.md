@@ -46,6 +46,47 @@ for (const int score : scores) {
 연습의 parameter에 있는 `const ... &`는 "복사하지 않고 읽기만 한다"는 뜻이다.
 `&`는 7장에서 자세히 배운다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 읽기만 하면 const&
+
+`std::vector`를 값으로 받으면 호출할 때마다 원소를 모두 복사한다.
+
+```cpp
+// anti-pattern
+int First(std::vector<int> v) {
+  return v.empty() ? 0 : v[0];
+}
+```
+
+```cpp
+// 좋은 코드
+int First(const std::vector<int>& v) {
+  return v.empty() ? 0 : v[0];
+}
+```
+
+### 번호가 필요 없으면 range-based for
+
+번호로 돌면 `<=`를 쓰는 실수처럼 범위 밖을 읽기 쉽다.
+
+```cpp
+// anti-pattern
+for (std::size_t i{0};
+     i < scores.size(); ++i) {
+  total += scores[i];
+}
+```
+
+```cpp
+// 좋은 코드
+for (const int score : scores) {
+  total += score;
+}
+```
+
 ## 연습
 
 | 파일 | function | 할 일 |

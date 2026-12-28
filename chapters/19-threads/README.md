@@ -33,6 +33,43 @@ not_empty_.wait(lock, [this] { return !messages_.empty(); });
 
 넣는 쪽은 `notify_one()`으로 깨운다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### lock은 guard로 잡는다
+
+직접 `lock`하고 `unlock`하면 중간에 `return`할 때 잠긴 채 남는다.
+
+```cpp
+// anti-pattern
+m.lock();
+++count;
+m.unlock();
+```
+
+```cpp
+// 좋은 코드
+const std::lock_guard<std::mutex> lock{m};
+++count;
+```
+
+### wait에는 조건을 준다
+
+`condition_variable`은 알리지 않아도 깨어날 수 있고, 먼저 보낸 알림은 놓친다. 조건을 함께 주면 둘 다 해결된다.
+
+```cpp
+// anti-pattern
+std::unique_lock<std::mutex> lock{m};
+cv.wait(lock);
+```
+
+```cpp
+// 좋은 코드
+std::unique_lock<std::mutex> lock{m};
+cv.wait(lock, [&] { return ready; });
+```
+
 ## 연습
 
 `exercises/`만 고친다. `MessageQueue`는 완성하기 전에는 test가 틀린 값을 받는다.

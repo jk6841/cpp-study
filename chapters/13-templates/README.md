@@ -47,6 +47,52 @@ template int CountValue(const std::vector<int>&, const int&);
 
 이 줄은 고치지 않는다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 복사한 function 대신 template
+
+같은 본문을 type마다 복사하면 고칠 곳이 늘어난다.
+
+```cpp
+// anti-pattern
+int Max(int a, int b) {
+  return a < b ? b : a;
+}
+double Max(double a, double b) {
+  return a < b ? b : a;
+}
+```
+
+```cpp
+// 좋은 코드
+template <typename T>
+T Max(const T& a, const T& b) {
+  return a < b ? b : a;
+}
+```
+
+### T는 const&로 받는다
+
+`T`가 `std::string`이나 `std::vector`면 값으로 받을 때 복사된다.
+
+```cpp
+// anti-pattern
+template <typename T>
+bool Same(T a, T b) {
+  return a == b;
+}
+```
+
+```cpp
+// 좋은 코드
+template <typename T>
+bool Same(const T& a, const T& b) {
+  return a == b;
+}
+```
+
 ## 연습
 
 선언은 `tests/`의 header에 있다. `exercises/`만 고친다.

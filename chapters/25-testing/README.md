@@ -55,6 +55,38 @@ cmake --build build/gtest
 ctest --test-dir build/gtest --output-on-failure
 ```
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### expected를 직접 적는다
+
+test가 구현과 같은 계산을 하면 구현이 틀려도 통과한다.
+
+```cpp
+// anti-pattern
+const bool ok{Twice(n) == n * 2};
+```
+
+```cpp
+// 좋은 코드
+const bool ok{Twice(3) == 6};
+```
+
+### 경계값을 넣는다
+
+실수는 0, 음수, 범위의 끝에서 많이 나온다.
+
+```cpp
+// anti-pattern
+cases = {5, 7, 9};
+```
+
+```cpp
+// 좋은 코드
+cases = {0, 1, -1, 99, 100, 101};
+```
+
 ## 연습
 
 함수를 검사하는 함수를 작성한다. 여러 구현을 하나씩 넘겨받으므로, 맞는 구현에는

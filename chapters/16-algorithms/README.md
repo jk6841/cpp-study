@@ -32,6 +32,47 @@ std::count_if(scores.begin(), scores.end(),
 | `std::accumulate` (`<numeric>`) | 합 |
 | `std::erase_if` (`<vector>`) | 조건에 맞는 원소 지우기 |
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 직접 돌기 전에 algorithm
+
+반복문은 끝까지 읽어야 뜻을 알 수 있다. `std::count_if`는 이름만으로 알 수 있다.
+
+```cpp
+// anti-pattern
+int count{0};
+for (const int n : v) {
+  if (n > 0) ++count;
+}
+```
+
+```cpp
+// 좋은 코드
+const auto count{std::count_if(
+    v.begin(), v.end(),
+    [](int n) { return n > 0; })};
+```
+
+### find의 결과를 확인한다
+
+`end()`는 값이 없는 위치라서 `*`를 쓰면 안 된다.
+
+```cpp
+// anti-pattern
+auto it{std::find(v.begin(), v.end(), 3)};
+std::cout << *it;
+```
+
+```cpp
+// 좋은 코드
+auto it{std::find(v.begin(), v.end(), 3)};
+if (it != v.end()) {
+  std::cout << *it;
+}
+```
+
 ## 연습
 
 `exercises/`만 고친다. 직접 반복문을 쓰기 전에 알고리즘을 찾아 본다.

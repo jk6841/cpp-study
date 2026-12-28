@@ -49,6 +49,47 @@ shapes.push_back(std::make_unique<Square>(2));
 
 base pointer로 지우므로 base class에는 `virtual` destructor가 필요하다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### override를 붙인다
+
+`const`를 빠뜨리면 다시 정의한 것이 아니라 새 function이 된다. `override`가 있으면 compile error로 알 수 있다.
+
+```cpp
+// anti-pattern
+struct B : A {
+  int Area() { return 4; }  // const 빠짐
+};
+```
+
+```cpp
+// 좋은 코드
+struct B : A {
+  int Area() const override { return 4; }
+};
+```
+
+### base는 virtual destructor
+
+base pointer로 `delete`할 때 destructor가 `virtual`이 아니면 정해진 동작이 없다.
+
+```cpp
+// anti-pattern
+struct Shape {
+  virtual int Area() const = 0;
+};
+```
+
+```cpp
+// 좋은 코드
+struct Shape {
+  virtual ~Shape() = default;
+  virtual int Area() const = 0;
+};
+```
+
 ## 연습
 
 class 선언은 `tests/`의 header에 있다. `exercises/`만 고친다.

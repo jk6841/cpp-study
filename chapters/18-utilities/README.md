@@ -40,6 +40,44 @@ std::ifstream in{"a.txt"};   // 읽기. 열지 못하면 !in이 true
 
 객체가 사라질 때 파일이 닫힌다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 읽을 때 []를 쓰지 않는다
+
+`map[key]`는 key가 없으면 만든다. 확인할 때는 `contains`나 `find`를 쓴다.
+
+```cpp
+// anti-pattern
+if (ages["kim"] > 0) {
+}  // "kim"이 생긴다
+```
+
+```cpp
+// 좋은 코드
+if (ages.contains("kim")) {
+}
+```
+
+### file이 열렸는지 확인한다
+
+file을 열지 못해도 program은 계속 돈다. 확인하지 않으면 빈 결과를 정상으로 여긴다.
+
+```cpp
+// anti-pattern
+std::ifstream in{"a.txt"};
+in >> value;
+```
+
+```cpp
+// 좋은 코드
+std::ifstream in{"a.txt"};
+if (!in) {
+  std::cerr << "열 수 없음\n";
+}
+```
+
 ## 연습
 
 `exercises/`만 고친다.

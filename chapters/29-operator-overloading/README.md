@@ -65,6 +65,52 @@ std::strong_ordering Money::operator<=>(const Money& other) const {
 
 `std::sort`와 `std::set`은 `<`를 사용한다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### operator는 뜻대로
+
+`a + b`를 읽는 사람은 `a`가 그대로라고 생각한다.
+
+```cpp
+// anti-pattern
+P operator+(P& a, P b) {
+  a.x += b.x;
+  return a;
+}
+```
+
+```cpp
+// 좋은 코드
+P operator+(P a, P b) {
+  return {a.x + b.x};
+}
+```
+
+### 비교는 = default
+
+member를 추가할 때 직접 쓴 비교는 함께 고쳐야 한다. `= default`는 저절로 따라온다.
+
+```cpp
+// anti-pattern
+struct V {
+  int major, minor;
+  bool operator==(const V& o) const {
+    return major == o.major;
+  }
+};
+```
+
+```cpp
+// 좋은 코드
+struct V {
+  int major, minor;
+  auto operator<=>(const V&) const
+      = default;
+};
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

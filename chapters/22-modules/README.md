@@ -40,6 +40,46 @@ GCC 13의 module 지원은 아직 완전하지 않다. 표준 header는 `import`
 `#include`하고, 이 연습의 module은 `int` 같은 기본 type만 주고받는다. Clang과 MSVC는
 option이 달라서 이 장의 test는 GCC에서만 실행된다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 필요한 것만 export
+
+모두 내보내면 쓰는 쪽이 내부 function에 의존해 고치기 어려워진다.
+
+```cpp
+// anti-pattern
+export int Helper();
+export int Total();
+export int Answer();
+```
+
+```cpp
+// 좋은 코드
+int Helper();
+int Total();
+export int Answer();
+```
+
+### 표준 header는 import 앞에
+
+이 장에서 쓰는 GCC 13은 `import` 뒤의 `#include`에서 error가 날 수 있다.
+
+```cpp
+// anti-pattern
+import greeting;
+
+#include <iostream>
+```
+
+```cpp
+// 좋은 코드
+#include <iostream>
+
+import greeting;
+```
+
 ## 연습
 
 `exercises/<이름>/<이름>.cc`를 고친다. `export`를 붙이지 않으면 test가 compile되지

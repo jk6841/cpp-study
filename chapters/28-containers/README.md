@@ -52,6 +52,43 @@ std::priority_queue<int, std::vector<int>, std::greater<int>> queue;
 
 비어 있을 때 `top()`이나 `pop()`을 부르면 안 된다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 있는지만 볼 때 contains
+
+`counts[word]`는 없는 key를 0으로 만든다. 읽기만 하는 곳에서는 `contains`를 쓴다.
+
+```cpp
+// anti-pattern
+if (counts["kiwi"] == 0) {
+}
+```
+
+```cpp
+// 좋은 코드
+if (!counts.contains("kiwi")) {
+}
+```
+
+### 찾기가 잦으면 set
+
+`std::find`는 값을 하나씩 비교한다. `std::unordered_set`은 보통 바로 찾는다.
+
+```cpp
+// anti-pattern
+if (std::find(seen.begin(), seen.end(),
+              x) == seen.end()) {
+  seen.push_back(x);
+}
+```
+
+```cpp
+// 좋은 코드
+set.insert(x);
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

@@ -50,6 +50,55 @@ class Light {
 void Light::Toggle() { on_ = !on_; }
 ```
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### constructor는 initializer list
+
+본문에서 넣으면 member를 먼저 만든 뒤 다시 바꾼다. reference나 `const` member에는 쓸 수도 없다.
+
+```cpp
+// anti-pattern
+class Player {
+ public:
+  explicit Player(int hp) { hp_ = hp; }
+ private:
+  int hp_;
+};
+```
+
+```cpp
+// 좋은 코드
+class Player {
+ public:
+  explicit Player(int hp) : hp_{hp} {}
+ private:
+  int hp_;
+};
+```
+
+### 규칙이 있으면 private
+
+"잔액은 0 이상" 같은 규칙은 data를 `private`에 두고 member function으로만 바꿔야 지켜진다.
+
+```cpp
+// anti-pattern
+struct Account {
+  int balance{0};  // 음수도 들어간다
+};
+```
+
+```cpp
+// 좋은 코드
+class Account {
+ public:
+  bool Withdraw(int amount);
+ private:
+  int balance_{0};
+};
+```
+
 ## 연습
 
 type 선언은 `tests/`의 header에 있다. `exercises/`만 고친다.

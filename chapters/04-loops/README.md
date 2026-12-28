@@ -55,6 +55,52 @@ do {
 - `<`와 `<=`를 헷갈리면 한 번 덜 하거나 더 한다. 첫 값과 마지막 값을 확인한다.
 - 합이나 개수를 담는 variable은 반복문 **밖에서** initialization한다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 횟수가 정해지면 for
+
+`while`로 세면 `++i`를 빠뜨려 끝나지 않는 반복이 되기 쉽고, `i`가 반복문 밖에 남는다.
+
+```cpp
+// anti-pattern
+int i{0};
+while (i < 5) {
+  std::cout << i;
+  ++i;
+}
+```
+
+```cpp
+// 좋은 코드
+for (int i{0}; i < 5; ++i) {
+  std::cout << i;
+}
+```
+
+### 답을 찾으면 멈춘다
+
+약수를 하나 찾으면 결과는 바뀌지 않는다. `break`로 끝내면 의도가 드러나고 일도 줄어든다.
+
+```cpp
+// anti-pattern
+bool found{false};
+for (int d{2}; d < n; ++d) {
+  if (n % d == 0) {
+    found = true;
+  }
+}
+```
+
+```cpp
+// 좋은 코드
+bool found{false};
+for (int d{2}; d < n && !found; ++d) {
+  found = n % d == 0;
+}
+```
+
 ## 연습
 
 function의 본문을 완성한다. 입력과 출력은 test가 맡는다.

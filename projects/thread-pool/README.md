@@ -54,6 +54,47 @@ member는 선언의 **반대 순서**로 사라진다. `workers_`가 마지막�
 - `wait`의 조건은 "멈추라고 했거나, 일이 있다"이다.
 - `stopping_`은 lock을 잡고 바꾼다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### lock을 푼 뒤에 일한다
+
+lock을 잡은 채 일하면 thread가 여러 개여도 하나씩 돈다.
+
+```cpp
+// anti-pattern
+const std::lock_guard<std::mutex> lock{mutex_};
+tasks_.front()();
+tasks_.pop();
+```
+
+```cpp
+// 좋은 코드
+std::function<void()> task;
+{
+  const std::lock_guard<std::mutex> lock{mutex_};
+  task = std::move(tasks_.front());
+  tasks_.pop();
+}
+task();
+```
+
+### thread를 detach하지 않는다
+
+`detach`한 thread는 pool이 사라진 뒤에도 member를 건드릴 수 있다.
+
+```cpp
+// anti-pattern
+std::thread{[this] { Work(); }}.detach();
+```
+
+```cpp
+// 좋은 코드
+workers_.emplace_back([this] { Work(); });
+// std::jthread는 사라질 때 join한다
+```
+
 ## 확인하기
 
 - [ ] 위 예제가 매번 `500500`을 출력한다.

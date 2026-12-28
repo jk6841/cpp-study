@@ -36,6 +36,45 @@ C++20에는 `Generator`가 없어서 return type을 직접 만든다. compiler�
 이어서 실행하고, `destroy()`로 지운다. `examples/generator.cc`와
 `tests/generator.h`를 읽어 본다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### coroutine에 임시 값의 reference
+
+coroutine은 나중에 이어서 실행한다. reference parameter의 원본이 그때까지 살아 있다는 보장이 없으므로 값으로 받는다.
+
+```cpp
+// anti-pattern
+Task Print(const std::string& text);
+```
+
+```cpp
+// 좋은 코드
+Task Print(std::string text);
+```
+
+### handle은 destroy한다
+
+coroutine의 상태는 heap에 있다. handle을 가진 type의 destructor에서 `destroy()`를 부른다.
+
+```cpp
+// anti-pattern
+struct Owner {
+  std::coroutine_handle<> handle;
+};
+```
+
+```cpp
+// 좋은 코드
+struct Owner {
+  std::coroutine_handle<> handle;
+  ~Owner() {
+    if (handle) handle.destroy();
+  }
+};
+```
+
 ## 연습
 
 `exercises/`의 coroutine을 완성한다. 처음에 있는 `co_return;`은 지운다.

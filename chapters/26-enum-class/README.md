@@ -55,6 +55,46 @@ bool IsWeekend(Day day) {
 }
 ```
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 숫자 대신 enum class
+
+`2`가 무슨 색인지 알 수 없고, 없는 값도 들어간다.
+
+```cpp
+// anti-pattern
+void Paint(int color);
+// Paint(2);
+```
+
+```cpp
+// 좋은 코드
+enum class Color { kRed, kBlue };
+void Paint(Color color);
+```
+
+### switch에 default를 두지 않는다
+
+모든 enumerator를 적고 `default`를 빼면, 값을 추가했을 때 warning이 난다.
+
+```cpp
+// anti-pattern
+switch (c) {
+  case C::kA: break;
+  default: break;
+}
+```
+
+```cpp
+// 좋은 코드
+switch (c) {
+  case C::kA: break;
+  case C::kB: break;
+}
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

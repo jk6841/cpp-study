@@ -75,6 +75,42 @@ cmake --build build/project
 
 `greeting.cc`를 `add_executable`에서 빼고 다시 build해 error를 읽어 본다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### header에 definition을 두지 않는다
+
+header는 include한 곳마다 복사된다. definition은 `.cc` 하나에만 둔다.
+
+```cpp
+// anti-pattern
+// math.h
+int Twice(int n) { return n * 2; }
+```
+
+```cpp
+// 좋은 코드
+// math.h
+int Twice(int n);
+// math.cc에 definition
+```
+
+### header에 using namespace 금지
+
+header의 `using namespace`는 include하는 쪽이 모르는 사이에 이름 충돌을 만든다.
+
+```cpp
+// anti-pattern
+using namespace std;
+string Greeting();
+```
+
+```cpp
+// 좋은 코드
+std::string Greeting();
+```
+
 ## 연습
 
 `exercises/`의 폴더 하나가 문제 하나다. header는 읽고, `.cc`를 완성한다.

@@ -48,6 +48,44 @@ std::string_view Bad() {
 
 보기만 하는 type은 오래 보관하지 않는다. 원본보다 오래 남으면 안 된다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### string_view를 돌려줄 때 주의
+
+돌려준 view가 가리키는 `std::string`은 function이 끝나며 사라진다.
+
+```cpp
+// anti-pattern
+std::string_view Name() {
+  const std::string s{"Ada"};
+  return s;
+}
+```
+
+```cpp
+// 좋은 코드
+std::string Name() {
+  const std::string s{"Ada"};
+  return s;
+}
+```
+
+### 읽기는 span<const T>
+
+`std::span<int>`는 원본을 바꿀 수 있고 `const` vector를 받지 못한다.
+
+```cpp
+// anti-pattern
+int Sum(std::span<int> values);
+```
+
+```cpp
+// 좋은 코드
+int Sum(std::span<const int> values);
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

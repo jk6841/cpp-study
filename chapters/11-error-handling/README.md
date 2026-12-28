@@ -58,6 +58,40 @@ destructor가 실행되므로 RAII(9장)를 쓰면 자원이 새지 않는다. `
 Google C++ Style Guide는 exception을 쓰지 않는다. 이 repository에서는 언어 기능을
 배우려고 11장에서만 쓴다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 특별한 값 대신 optional
+
+`-1` 같은 약속은 호출하는 쪽이 잊기 쉽다. `std::optional`은 "없을 수 있다"를 type에 적는다.
+
+```cpp
+// anti-pattern
+// 못 찾으면 -1
+int FindAge(const std::string& name);
+```
+
+```cpp
+// 좋은 코드
+std::optional<int> FindAge(
+    const std::string& name);
+```
+
+### value() 전에 확인한다
+
+비어 있는 `optional`에 `*`를 쓰면 정해진 동작이 없다. `value_or`나 `has_value`를 쓴다.
+
+```cpp
+// anti-pattern
+std::cout << *age;
+```
+
+```cpp
+// 좋은 코드
+std::cout << age.value_or(0);
+```
+
 ## 연습
 
 선언은 `tests/`의 header에 있다. `exercises/`만 고친다.

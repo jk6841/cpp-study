@@ -51,6 +51,46 @@ void Relay(T&& value) {
 - forwarding reference를 다음 function에 넘길 때는 `std::forward<T>`
 - `return`하는 지역 variable에는 둘 다 쓰지 않는다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### return에 std::move를 쓰지 않는다
+
+지역 variable을 `return`하면 compiler가 알아서 옮기거나 생략한다. `std::move`는 생략을 막는다.
+
+```cpp
+// anti-pattern
+std::string Make() {
+  std::string s{"Ada"};
+  return std::move(s);
+}
+```
+
+```cpp
+// 좋은 코드
+std::string Make() {
+  std::string s{"Ada"};
+  return s;
+}
+```
+
+### 옮긴 object는 다시 읽지 않는다
+
+옮긴 뒤의 object는 새 값을 넣거나 없애기만 한다.
+
+```cpp
+// anti-pattern
+v.push_back(std::move(name));
+std::cout << name;
+```
+
+```cpp
+// 좋은 코드
+v.push_back(std::move(name));
+std::cout << v.back();
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

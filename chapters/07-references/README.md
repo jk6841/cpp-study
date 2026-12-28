@@ -49,6 +49,47 @@ int& Broken() {
 `vector`에 `push_back`하면 안의 값이 다른 곳으로 옮겨질 수 있다. 그 전에 얻은
 pointer는 더 쓰지 않는다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 지역 variable의 reference 반환
+
+지역 variable은 function이 끝날 때 사라진다. 값으로 돌려주면 안전하다.
+
+```cpp
+// anti-pattern
+int& Twice(int n) {
+  int result{n * 2};
+  return result;
+}
+```
+
+```cpp
+// 좋은 코드
+int Twice(int n) {
+  return n * 2;
+}
+```
+
+### 없을 수 없으면 reference
+
+반드시 대상이 있어야 하는 parameter를 pointer로 받으면, `nullptr`이 들어올 수 있다.
+
+```cpp
+// anti-pattern
+void Reset(int* score) {
+  *score = 0;  // nullptr이면?
+}
+```
+
+```cpp
+// 좋은 코드
+void Reset(int& score) {
+  score = 0;
+}
+```
+
 ## 연습
 
 | 파일 | function | 할 일 |

@@ -52,6 +52,45 @@ const std::size_t index{static_cast<unsigned int>(key) % kBucketCount};
 
 bucket 수가 그대로면 key가 많아질수록 느려진다. `std::unordered_set`은 bucket을 늘린다.
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 소유는 unique_ptr로
+
+`new`한 node를 직접 연결하면 지우는 길마다 `delete`를 써야 한다.
+
+```cpp
+// anti-pattern
+struct Node {
+  int value;
+  Node* next;
+};
+```
+
+```cpp
+// 좋은 코드
+struct Node {
+  int value;
+  std::unique_ptr<Node> next;
+};
+```
+
+### 음수 key는 먼저 바꾼다
+
+`-3 % 8`은 `-3`이라 index로 쓸 수 없다. unsigned로 바꾼 뒤 나눈다.
+
+```cpp
+// anti-pattern
+const int index{key % 8};
+```
+
+```cpp
+// 좋은 코드
+const unsigned int index{
+    static_cast<unsigned int>(key) % 8U};
+```
+
 ## 연습
 
 | 파일 | 만들 것 | 하는 일 |

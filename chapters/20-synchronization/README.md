@@ -32,6 +32,38 @@ slots.acquire();                       // 자리가 날 때까지 기다린다.
 slots.release();                       // 자리를 돌려준다.
 ```
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### volatile은 동기화가 아니다
+
+`volatile`은 thread 사이의 순서와 원자성을 보장하지 않는다.
+
+```cpp
+// anti-pattern
+volatile bool stop{false};
+```
+
+```cpp
+// 좋은 코드
+std::atomic<bool> stop{false};
+```
+
+### 읽고 쓰기를 나누지 않는다
+
+`load`와 `store`가 각각 안전해도 둘을 합친 일은 안전하지 않다.
+
+```cpp
+// anti-pattern
+count.store(count.load() + 1);
+```
+
+```cpp
+// 좋은 코드
+count.fetch_add(1);
+```
+
 ## 연습
 
 `exercises/`만 고친다.

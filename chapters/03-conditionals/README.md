@@ -61,6 +61,45 @@ if (!(std::cin >> score)) {
 }
 ```
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### bool을 true와 비교하지 않는다
+
+`== true`는 더하는 뜻이 없다. 이름을 잘 지으면 `if (passed)`가 문장처럼 읽힌다.
+
+```cpp
+// anti-pattern
+if (passed == true) {
+  std::cout << "합격\n";
+}
+```
+
+```cpp
+// 좋은 코드
+if (passed) {
+  std::cout << "합격\n";
+}
+```
+
+### 조건을 그대로 값으로 쓴다
+
+조건에 따라 `true`와 `false`를 나눠 넣는 `if`는 비교식 하나로 줄어든다.
+
+```cpp
+// anti-pattern
+bool adult{false};
+if (age >= 19) {
+  adult = true;
+}
+```
+
+```cpp
+// 좋은 코드
+const bool adult{age >= 19};
+```
+
 ## 연습
 
 `exercises/grade.cc`의 `Grade` function을 완성한다. 점수를 받아 grade를

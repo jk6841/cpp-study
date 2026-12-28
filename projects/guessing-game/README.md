@@ -52,6 +52,48 @@ if (!(std::cin >> guess)) {
 }
 ```
 
+## 좋은 코드와 anti-pattern
+
+anti-pattern은 당장은 동작해 보여도 문제를 만들기 쉬운 방식이다.
+
+### 범위의 값에 이름을 붙인다
+
+`1`과 `100`을 여러 곳에 적으면 범위를 바꿀 때 한 곳을 빠뜨린다.
+
+```cpp
+// anti-pattern
+if (guess < 1 || guess > 100) {
+}
+```
+
+```cpp
+// 좋은 코드
+const int low{1};
+const int high{100};
+if (guess < low || guess > high) {
+}
+```
+
+### 실패한 입력을 그대로 두지 않는다
+
+실패한 `std::cin`은 계속 실패 상태라서 반복문이 끝나지 않는다.
+
+```cpp
+// anti-pattern
+while (guess != answer) {
+  std::cin >> guess;
+}
+```
+
+```cpp
+// 좋은 코드
+while (guess != answer) {
+  if (!(std::cin >> guess)) {
+    break;  // 또는 clear()와 ignore()
+  }
+}
+```
+
 ## 확인하기
 
 - [ ] 처음에 바로 맞히면 1번으로 나온다.
