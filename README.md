@@ -73,6 +73,7 @@
 | 장 | 주제 | 배우는 것 | 완료 |
 |---|---|---|---|
 | 30 | Value category | lvalue, rvalue, `std::move`, `std::forward` | [ ] |
+| 31 | 성능과 cache | 일의 양, cache, `reserve`, 시간 재기 | [ ] |
 
 ### 작은 프로젝트
 
