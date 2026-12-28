@@ -78,12 +78,14 @@
 
 ### 작은 프로젝트
 
+빈 file에서 프로그램을 처음부터 만든다. 시작하는 방법은 [projects/README.md](projects/README.md)에 있다.
+
 | 시점 | 프로젝트 |
 |---|---|
-| 04장 뒤 | 숫자 맞히기 게임 |
-| 08장 뒤 | 할 일 관리 프로그램 |
-| 18장 뒤 | 가계부 (파일 저장) |
-| 22장 뒤 | 스레드 풀 |
+| 04장 뒤 | [숫자 맞히기 게임](projects/guessing-game/README.md) |
+| 08장 뒤 | [할 일 관리 프로그램](projects/todo-list/README.md) |
+| 18장 뒤 | [가계부 (파일 저장)](projects/ledger/README.md) |
+| 22장 뒤 | [스레드 풀](projects/thread-pool/README.md) |
 
 ## 한 장을 공부하는 순서
 

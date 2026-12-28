@@ -123,3 +123,17 @@ foreach(kind IN LISTS kinds)
                                               TIMEOUT 10)
   endforeach()
 endforeach()
+
+# projects/<이름>/의 모든 .cc가 program 하나가 된다. .cc가 없으면 건너뛴다.
+file(GLOB project_dirs CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/projects/*")
+foreach(dir IN LISTS project_dirs)
+  file(GLOB sources CONFIGURE_DEPENDS "${dir}/*.cc")
+  if(NOT sources)
+    continue()
+  endif()
+  get_filename_component(name "${dir}" NAME)
+  add_executable(project.${name} ${sources})
+  target_include_directories(project.${name} PRIVATE "${dir}"
+                             "${CMAKE_SOURCE_DIR}/include")
+  target_link_libraries(project.${name} PRIVATE Threads::Threads)
+endforeach()
