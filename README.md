@@ -68,6 +68,12 @@
 | 28 | Container 더 알기 | `set`, `unordered_map`, `priority_queue` | [ ] |
 | 29 | Operator overloading | `+`, `==`, `<<`, `<=>` | [ ] |
 
+### 8부. 깊이 보기
+
+| 장 | 주제 | 배우는 것 | 완료 |
+|---|---|---|---|
+| 30 | Value category | lvalue, rvalue, `std::move`, `std::forward` | [ ] |
+
 ### 작은 프로젝트
 
 | 시점 | 프로젝트 |
