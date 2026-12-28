@@ -59,6 +59,15 @@
 | 24 | Debugging | 값 출력, GDB, sanitizer | [ ] |
 | 25 | Testing | test 작성, GoogleTest | [ ] |
 
+### 7부. 더 알아두면 좋은 것
+
+| 장 | 주제 | 배우는 것 | 완료 |
+|---|---|---|---|
+| 26 | enum class | `enum class`, `static_cast`, `using enum` | [ ] |
+| 27 | string_view와 span | 복사하지 않고 보기 | [ ] |
+| 28 | Container 더 알기 | `set`, `unordered_map`, `priority_queue` | [ ] |
+| 29 | Operator overloading | `+`, `==`, `<<`, `<=>` | [ ] |
+
 ### 작은 프로젝트
 
 | 시점 | 프로젝트 |
