@@ -1,0 +1,9 @@
+#ifndef CPP_STUDY_CHAPTERS_23_MULTIPLE_FILES_EXERCISES_VOWELS_VOWELS_H_
+#define CPP_STUDY_CHAPTERS_23_MULTIPLE_FILES_EXERCISES_VOWELS_VOWELS_H_
+
+#include <string>
+
+// 영어 모음(a, e, i, o, u)의 개수. 대문자도 센다.
+int CountVowels(const std::string& text);
+
+#endif  // CPP_STUDY_CHAPTERS_23_MULTIPLE_FILES_EXERCISES_VOWELS_VOWELS_H_

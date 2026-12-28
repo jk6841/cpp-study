@@ -1,0 +1,9 @@
+#ifndef CPP_STUDY_CHAPTERS_23_MULTIPLE_FILES_SOLUTIONS_ORDER_PRICE_H_
+#define CPP_STUDY_CHAPTERS_23_MULTIPLE_FILES_SOLUTIONS_ORDER_PRICE_H_
+
+#include <vector>
+
+// 모든 가격의 합.
+int Subtotal(const std::vector<int>& prices);
+
+#endif  // CPP_STUDY_CHAPTERS_23_MULTIPLE_FILES_SOLUTIONS_ORDER_PRICE_H_
